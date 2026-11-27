@@ -1,0 +1,4 @@
+com\example\ioc\Model\Student.class
+com\example\ioc\Controller\StudentController.class
+com\example\ioc\IocService.class
+com\example\ioc\Service\StudentService.class
