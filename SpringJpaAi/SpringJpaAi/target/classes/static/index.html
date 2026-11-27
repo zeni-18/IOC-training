@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>StudentHub</h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Students</a>
+            <a href="#">Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Manage your students in one place</p>
+            </div>
+
+            <button id="addStudentBtn" class="add-btn">
+                + Add Student
+            </button>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <p id="totalDepartments">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Age</h3>
+                <p id="averageAge">0</p>
+            </div>
+
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="toolbar">
+
+            <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search students by name..."
+            >
+
+            <select id="departmentFilter">
+                <option value="">All Departments</option>
+            </select>
+
+        </section>
+
+        <!-- Student Table -->
+        <section class="table-section">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Age</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="studentTableBody">
+                <!-- Students will be added here using JavaScript -->
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Add/Edit Student Modal -->
+<div id="studentModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle">Add Student</h2>
+
+        <form id="studentForm">
+
+            <input type="hidden" id="studentId">
+
+            <label for="name">Student Name</label>
+            <input type="text" id="name" placeholder="Enter student name" required>
+
+            <label for="department">Department</label>
+            <input type="text" id="department" placeholder="Enter department" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age" placeholder="Enter age" required>
+
+            <div class="modal-buttons">
+                <button type="submit" class="save-btn">Save Student</button>
+                <button type="button" id="cancelBtn" class="cancel-btn">Cancel</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
