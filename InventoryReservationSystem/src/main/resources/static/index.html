@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Stockroom — Inventory, in good order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Stockroom home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 16 5l11 5.5v11L16 27 5 21.5v-11Z"/><path d="m5.5 10.8 10.5 5.4 10.5-5.4M16 27V16.2M10.5 8l11 5.6"/></svg></span>
+        <span>stockroom<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="workspace-picker"><span class="workspace-avatar">N</span><span class="workspace-copy"><strong>Northstar Studio</strong><small>Operations team</small></span><span class="picker-chevron">⌄</span></div>
+      <div class="nav-label">MENU</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg></span>Overview</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span>Inventory<span class="nav-count" id="nav-product-count">—</span></button>
+        <button class="nav-item" data-view="reservations"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v17H5z"/><path d="M9 4V2m6 2V2M8 9h8m-8 4h8m-8 4h5"/></svg></span>Reservations</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-spark">✳</span><strong>Need a hand?</strong><p>Our quick guide gets you up to speed in no time.</p><button id="help-button">Explore the guide <span>↗</span></button></div>
+        <button class="profile-button"><span class="profile-avatar">JD</span><span class="profile-copy"><strong>Jordan Davis</strong><small>Workspace admin</small></span><span class="profile-more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="icon-button notification-button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><i></i></button><span class="topbar-divider"></span><span class="topbar-avatar">JD</span></div>
+      </header>
+
+      <section class="page-view active" id="dashboard-view">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR OPERATIONS AT A GLANCE</div><h1>Good morning, Jordan <span class="wave">✳</span></h1><p class="page-description">Here’s what’s happening with your inventory today.</p></div><div class="heading-actions"><button class="button button-secondary" data-action="adjust-stock"><span class="button-icon">＋</span>Adjust stock</button><button class="button button-primary" data-action="new-reservation"><span class="button-icon">＋</span>New reservation</button></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Total products</span><span class="stat-icon icon-lilac"><svg viewBox="0 0 24 24"><path d="m4 7 8-4 8 4-8 4-8-4Zm0 0v10l8 4 8-4V7m-8 4v10"/></svg></span></div><div class="stat-value" id="stat-products">—</div><div class="stat-foot"><span class="stat-foot-neutral">Across all categories</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Units in stock</span><span class="stat-icon icon-mint"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 6-7"/><path d="M16 6h5v5"/></svg></span></div><div class="stat-value" id="stat-units">—</div><div class="stat-foot"><span class="stat-foot-neutral">Physical units on hand</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Reserved units</span><span class="stat-icon icon-peach"><svg viewBox="0 0 24 24"><path d="M5 4h14v17H5z"/><path d="M9 4V2m6 2V2M8 9h8m-8 4h8m-8 4h5"/></svg></span></div><div class="stat-value" id="stat-reserved">—</div><div class="stat-foot"><span id="stat-reservations" class="stat-foot-neutral">— active reservations</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-label">Needs attention</span><span class="stat-icon icon-rose"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg></span></div><div class="stat-value" id="stat-low-stock">—</div><div class="stat-foot"><span class="status-warning-dot"></span><span class="stat-foot-warning">Items below reorder point</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel inventory-panel"><div class="panel-heading"><div><div class="panel-title">Inventory overview</div><div class="panel-subtitle">A quick look at your stocked items</div></div><button class="text-link" data-navigate="inventory">View all <span>→</span></button></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>IN STOCK</th><th>STATUS</th></tr></thead><tbody id="overview-products"></tbody></table></div></section>
+          <section class="panel activity-panel"><div class="panel-heading"><div><div class="panel-title">Recent reservations</div><div class="panel-subtitle">Latest stock commitments</div></div><button class="more-button" data-navigate="reservations" aria-label="See all reservations">···</button></div><div class="activity-list" id="recent-reservations"></div></section>
+          <section class="panel attention-panel"><div class="panel-heading"><div><div class="panel-title">Stock to watch <span class="attention-count" id="attention-count">0</span></div><div class="panel-subtitle">A little attention goes a long way</div></div><button class="text-link" data-navigate="inventory">See inventory <span>→</span></button></div><div class="attention-list" id="attention-list"></div></section>
+        </div>
+        <footer class="page-footer"><span>Made for teams that keep things moving.</span><span>STOCKROOM <span class="footer-dot">●</span> INVENTORY, IN GOOD ORDER</span></footer>
+      </section>
+
+      <section class="page-view" id="inventory-view">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PRODUCT CATALOG</div><h1>Inventory</h1><p class="page-description">Track every item, from first arrival to last unit.</p></div><div class="heading-actions"><button class="button button-secondary" data-action="adjust-stock"><span class="button-icon">＋</span>Adjust stock</button><button class="button button-primary" data-action="new-product"><span class="button-icon">＋</span>Add product</button></div></div>
+        <section class="panel full-panel"><div class="inventory-toolbar"><div class="toolbar-title"><span class="panel-title">All products</span><span class="table-count" id="inventory-count">0 items</span></div><div class="toolbar-controls"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="inventory-search" type="search" placeholder="Search products..." autocomplete="off"></label><select class="select-control" id="stock-filter" aria-label="Filter by stock status"><option value="all">All stock</option><option value="LOW">Low stock</option><option value="RESERVED">Fully reserved</option><option value="IN_STOCK">In stock</option></select></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>CATEGORY</th><th>LOCATION</th><th>ON HAND</th><th>RESERVED</th><th>AVAILABLE</th><th>UNIT PRICE</th><th>STATUS</th><th></th></tr></thead><tbody id="inventory-products"></tbody></table><div class="empty-state hidden" id="inventory-empty">No products match your search.</div></div></section>
+        <footer class="page-footer"><span>Made for teams that keep things moving.</span><span>STOCKROOM <span class="footer-dot">●</span> INVENTORY, IN GOOD ORDER</span></footer>
+      </section>
+
+      <section class="page-view" id="reservations-view">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span>STOCK COMMITMENTS</div><h1>Reservations</h1><p class="page-description">Keep orders moving without overselling your stock.</p></div><div class="heading-actions"><button class="button button-primary" data-action="new-reservation"><span class="button-icon">＋</span>New reservation</button></div></div>
+        <section class="panel full-panel"><div class="inventory-toolbar"><div class="toolbar-title"><span class="panel-title">All reservations</span><span class="table-count" id="reservation-count">0 reservations</span></div><div class="toolbar-controls"><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="reservation-search" type="search" placeholder="Search order or product..." autocomplete="off"></label><select class="select-control" id="reservation-filter" aria-label="Filter by reservation status"><option value="all">All statuses</option><option value="ACTIVE">Active</option><option value="FULFILLED">Fulfilled</option><option value="RELEASED">Released</option></select></div></div><div class="table-wrap"><table><thead><tr><th>ORDER / REFERENCE</th><th>PRODUCT</th><th>SKU</th><th>QUANTITY</th><th>DATE CREATED</th><th>STATUS</th><th></th></tr></thead><tbody id="reservation-rows"></tbody></table><div class="empty-state hidden" id="reservation-empty">No reservations match your search.</div></div></section>
+        <footer class="page-footer"><span>Made for teams that keep things moving.</span><span>STOCKROOM <span class="footer-dot">●</span> INVENTORY, IN GOOD ORDER</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <dialog class="app-dialog" id="app-dialog"><form id="dialog-form" novalidate><div class="dialog-header"><div><span class="dialog-kicker">STOCKROOM</span><h2 id="dialog-title">New reservation</h2><p id="dialog-description">Reserve stock for an order or customer.</p></div><button type="button" class="dialog-close" id="dialog-close" aria-label="Close dialog">×</button></div><div class="dialog-body" id="dialog-fields"></div><div class="dialog-error hidden" id="dialog-error"></div><div class="dialog-footer"><button type="button" class="button button-secondary" id="dialog-cancel">Cancel</button><button type="submit" class="button button-primary" id="dialog-submit">Create reservation</button></div></form></dialog>
+</body>
+</html>
